@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mader.average_degree",
+    "Mader.prescribed_set_bound"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

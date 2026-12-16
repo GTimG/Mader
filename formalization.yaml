@@ -1,0 +1,159 @@
+version: "v0.4"
+
+project:
+  name: "Mader's average-degree conjecture and a prescribed-set edge bound"
+  description: |-
+    We prove Mader's connectivity conjecture, stating that for every positive integer k, every finite simple graph of average degree at least 3k − 1 contains a (k + 1)-connected subgraph. In fact, we prove a slightly stronger edge bound that is attained by Mader's extremal construction for infinitely many graph orders.
+
+    Johannes Carmesin introduced me to this problem during a visit to TU Bergakademie Freiberg. It is LPBench problem P063, “Mader's Connectivity Conjecture”, whose statement had already been formalized in Lean by the LPBench team.
+
+    On 13 December 2026, I obtained the proof by running an updated version of ProofCouncil with GPT-6.3 Astra as the Author. The proof was formalized in Lean using Codex, again with GPT-6.3 Astra. On 16 December 2026, Vaibhav Bajpai independently obtained a solution, also with the help of AI.
+
+    We are currently working on an article explaining the proof.
+  authors: ["Tim Gehrunger"]
+  responsible_maintainers: ["Tim Gehrunger"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Average degree and highly connected subgraphs"
+    type: "unpublished manuscript"
+    id: "ProofCouncil working manuscript of 13 December 2026, revised 14 December 2026"
+    location: "Prescribed-set bound and average-degree corollary (Theorem 1 and Corollary 2 in the revision)"
+    relationship: "formalizes"
+    note: >-
+      The proof was obtained by Tim Gehrunger using an updated version of
+      ProofCouncil with GPT-6.3 Astra as Author. The initial manuscript
+      preceded the Lean proof. A human-readable article is in preparation.
+  - title: "Connectivity and edge-connectivity in finite graphs"
+    authors: ["Wolfgang Mader"]
+    id: "Surveys in Combinatorics, London Mathematical Society Lecture Note Series 38 (1979), 66-95"
+    type: "book chapter"
+    relationship: "background"
+    note: "Historical source of the conjecture; see also the formulations below."
+  - title: "On the number of edges in a graph with no (k+1)-connected subgraphs"
+    authors: ["Anton Bernshteyn", "Alexandr Kostochka"]
+    id: "https://arxiv.org/abs/1504.03758"
+    type: "article"
+    location: "Section 1, Conjecture 1"
+    relationship: "background"
+    note: "Mader's construction and the edge bound for sufficiently large graphs."
+  - title: "Large highly connected subgraphs in graphs with linear average degree"
+    authors: ["Johannes Carmesin"]
+    id: "https://arxiv.org/abs/2003.00942"
+    type: "preprint"
+    location: "Proof of Sublemma 6.19 and Conjecture 8.4"
+    relationship: "background"
+    note: >-
+      Earlier balancing argument. The prescribed-set inequality implies the
+      first clause of Conjecture 8.4 for n >= k^2 + k. The second clause for
+      smaller graphs is not claimed.
+  - title: "Sufficient average degree conditions for the existence of large highly connected subgraphs"
+    authors: ["Maximilian Krone"]
+    id: "https://arxiv.org/abs/2511.08256v2"
+    type: "preprint"
+    location: "Introduction and Lemma 2"
+    relationship: "background"
+    note: "Average-degree formulation of Mader's conjecture and a vector balancing inequality."
+
+related_formalizations:
+  - id: "https://github.com/lp-bench/lp-bench/blob/936e0c03280192c57d6ece614363eb6987470efb/ProofBench/PROBLEMS/P063/P063.lean"
+    title: "LPBench P063: Mader's Connectivity Conjecture"
+    relationship: "adapts"
+    note: >-
+      The LPBench team had already formalized the statement in Lean for the
+      benchmark and left the proof open. The initial Lean proof targeted P063.
+      This standalone Mathlib port restates that problem as Mader.average_degree
+      and additionally proves Mader.prescribed_set_bound.
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C40", "05C35"]
+
+status:
+  scope: >-
+    Both results are proved for all positive integers k. No extra lower bound
+    on the size of the connected subgraph beyond k + 2 is asserted.
+    There is no dependency on LPBench and no separate formal comparison
+    theorem with the benchmark definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Mader.average_degree"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Mader.prescribed_set_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "ProofCouncil"
+      models: ["GPT-6.3 Astra", "Claude Fable 5.2", "Gemini 4 Neon"]
+      tool_setup: >-
+        Exploratory work on the average-degree problem with Astra as Author
+        and critic, and model council feedback.
+    - method: "agent"
+      framework: "ProofCouncil"
+      models: ["GPT-6.3 Astra", "Claude Fable 5.2"]
+      tool_setup: >-
+        Updated ProofCouncil with GPT-6.3 Astra as Author and critic;
+        Astra and Fable supplied the council reports on the successful draft.
+      prompting_notes: >-
+        Resolve the exact 3k - 1 average-degree conjecture for all positive
+        k, rather than merely improve a sufficient constant.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: "Construct the Lean proof from the manuscript for the existing LPBench P063 statement."
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Port the proof to standalone Mathlib, expose the stronger result,
+        prepare independent challenge statements and run Lean and Comparator.
+  notes: >-
+    Tim Gehrunger directed the work. The mathematical proof was obtained on
+    13 December 2026. Both discovery and Lean formalization involved AI.
+    The model attribution for the original Lean formalization is supplied by the author.
+
+fidelity:
+  divergences: >-
+    For P063 the degree-sum identity replaces rational average degree by an
+    integer edge inequality. A positive threshold excludes the empty graph.
+    Decidable equality can be supplied classically. Finite sets and explicit
+    deletion tests replace the benchmark's sets and connectivity predicate.
+    The Lean proof uses a deterministic dual estimate and a positive
+    semidefinite kernel instead of a random construction and explicit vectors.
+
+review:
+  status: "unchecked"
+  notes: >-
+    Automated critic review concerned the informal proof. The two Lean proofs
+    passed local build, axiom inspection and paranoid Comparator checks.
+    No independent human review of this standalone formalization is claimed.
+
+alignment:
+  namespace: "Mader"
+  statements:
+    - source: "LPBench P063; working manuscript, revised Corollary 2(ii)"
+      lean: "Mader.average_degree"
+      module: "Solution"
+      status: "proved"
+    - source: "Working manuscript, revised Theorem 1"
+      lean: "Mader.prescribed_set_bound"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Johannes Carmesin introduced Tim Gehrunger to the problem during a visit
+  to TU Bergakademie Freiberg. The LPBench team had previously formalized the
+  statement in Lean as problem P063, Mader's Connectivity Conjecture.
+  On 16 December 2026, Vaibhav Bajpai (https://vaibhav-baj.github.io/)
+  independently obtained a solution with the help of AI.
